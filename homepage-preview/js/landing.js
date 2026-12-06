@@ -1,40 +1,12 @@
-(function() {
-  'use strict';
-
-  // Translation map for German UI strings
-  const translations = {
-    de: {
-      title: 'Billapp Preview',
-      subtitle: '100% KOSTENLOS für Ihr Geschäft',
-      ctaText: 'Jetzt anmelden'
-    },
-    en: {
-      title: 'Billapp Preview',
-      subtitle: '100% FREE for your business',
-      ctaText: 'Sign up now'
-    }
-  };
-
-  // Get language from localStorage or browser preference
-  function getLanguage() {
-    return (localStorage.getItem('lang') || navigator.language.split('-')[0]) || 'de';
-  }
-
-  // Apply translations to DOM elements
-  function applyTranslations() {
-    const lang = getLanguage();
-    document.title = translations[lang].title;
-    let h1 = document.querySelector('.landing-h1');
-    let cta = document.querySelector('.landing-cta');
-    if (h1) h1.textContent = translations[lang].subtitle;
-    if (cta) cta.textContent = translations[lang].ctaText;
-  }
-
-  // Initialize on DOM ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyTranslations);
-  } else {
-    applyTranslations();
-  }
-
-})();
+const translations = {
+  en: { eyebrow: '100% FREE', headline1: 'Create invoices online', headline2: 'Simple. Fast. Modern.', copy: 'Create professional invoices in just a few minutes.', cta: 'Log in' },
+  de: { eyebrow: '100% KOSTENLOS', headline1: 'Rechnungen online erstellen.', headline2: 'Einfach. Schnell. Modern.', copy: 'Erstelle professionelle Rechnungen in wenigen Minuten.', cta: 'Jetzt anmelden' },
+  pl: { eyebrow: '100% ZA DARMO', headline1: 'Twórz faktury online', headline2: 'Prosto. Szybko. Nowocześnie.', copy: 'Twórz profesjonalne faktury w kilka minut.', cta: 'Zaloguj się' },
+};
+const language = (navigator.language || 'de').slice(0, 2).toLowerCase();
+const copy = translations[language] || translations.en;
+document.documentElement.lang = translations[language] ? language : 'en';
+for (const [key, value] of Object.entries(copy)) {
+  const element = document.querySelector(`[data-copy="${key}"]`);
+  if (element) element.textContent = value;
+}
