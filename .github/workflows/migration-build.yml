@@ -35,8 +35,6 @@ jobs:
         run: |
           mkdir -p dist/app
           find dist -mindepth 1 -maxdepth 1 ! -name app -exec cp -R {} dist/app/ \;
-      - name: Publish the standalone homepage at the site root
-        run: cp -R homepage-preview/. dist/
       - name: Add homepage-preview to subdirectory (optional)
         run: |
           mkdir -p dist/homepage-preview
