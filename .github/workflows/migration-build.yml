@@ -29,15 +29,40 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm lint
       - run: pnpm build
-      - name: Add homepage-preview to subdirectory (optional)
+      
+      # Copy root index.html as-is to dist/ for production home page /
+      - name: Copy React Stub to dist for root path /
+        run: |
+          mkdir -p dist
+          cp index.html dist/
+
+      # Add homepage-preview to subdirectory  
+      - name: Add homepage-preview to subdirectory
         run: |
           mkdir -p dist/homepage-preview
           if [ -f "homepage-preview/index.html" ]; then \
             cp -R homepage-preview/. dist/homepage-preview/; \
           fi
-      - name: Upload build artifact for testing
-        uses: actions/upload-artifact@v4
+
+      # Add CNAME for www.billapp.de
+      - name: Copy CNAME to dist/
+        run: |
+          mkdir -p dist
+          if [ -f "CNAME" ]; then \
+            cp CNAME dist/; \
+          fi
+
+      - name: Upload build artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: billapp-supabase-test-build
-          path: dist/
-          if-no-files-found: error
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
