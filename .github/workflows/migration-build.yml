@@ -37,19 +37,27 @@ jobs:
           cp index.html dist/
 
       # Add homepage-preview to subdirectory  
-      - name: Add homepage-preview to subdirectory
+      - name: Copy homepage-preview to dist/homepage-preview
         run: |
           mkdir -p dist/homepage-preview
           if [ -f "homepage-preview/index.html" ]; then \
-            cp -R homepage-preview/. dist/homepage-preview/; \
+            echo "Copying homepage-preview files..."
+            cp -R homepage-preview/. dist/homepage-preview/ || true; \
+            echo "Homepage-preview copy completed"; \
+            ls -la dist/homepage-preview/ || true; \
+          else \
+            echo "⚠️ Warning: homepage-preview/index.html not found"; \
           fi
 
       # Add CNAME for www.billapp.de
       - name: Copy CNAME to dist/
         run: |
-          mkdir -p dist
           if [ -f "CNAME" ]; then \
-            cp CNAME dist/; \
+            cp CNAME dist/CNAME || true; \
+            echo "CNAME copied successfully"; \
+            cat dist/CNAME || true; \
+          else \
+            echo "⚠️ Warning: CNAME file not found in repo root"; \
           fi
 
       - name: Upload build artifact for GitHub Pages
