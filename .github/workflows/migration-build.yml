@@ -29,17 +29,14 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm lint
       - run: pnpm build
-      - name: Keep the complete React app available under /app/
-        run: |
-          mkdir -p dist/app
-          find dist -mindepth 1 -maxdepth 1 ! -name app -exec cp -R {} dist/app/ \;
       - name: Add homepage-preview to subdirectory (optional)
         run: |
           mkdir -p dist/homepage-preview
           if [ -f "homepage-preview/index.html" ]; then \
             cp -R homepage-preview/. dist/homepage-preview/; \
           fi
-      - uses: actions/upload-artifact@v4
+      - name: Upload build artifact for testing
+        uses: actions/upload-artifact@v4
         with:
           name: billapp-supabase-test-build
           path: dist/
