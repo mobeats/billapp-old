@@ -37,6 +37,12 @@ jobs:
           find dist -mindepth 1 -maxdepth 1 ! -name app -exec cp -R {} dist/app/ \;
       - name: Publish the standalone homepage at the site root
         run: cp -R homepage-preview/. dist/
+      - name: Add homepage-preview to subdirectory (optional)
+        run: |
+          mkdir -p dist/homepage-preview
+          if [ -f "homepage-preview/index.html" ]; then \
+            cp -R homepage-preview/. dist/homepage-preview/; \
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: billapp-supabase-test-build
