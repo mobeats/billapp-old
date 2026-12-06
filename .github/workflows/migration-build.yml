@@ -49,8 +49,8 @@ jobs:
             echo "⚠️ Warning: homepage-preview/index.html not found"; \
           fi
 
-      # Add CNAME for www.billapp.de
-      - name: Copy CNAME to dist/
+      # Add CNAME for www.billapp.de to dist/ root
+      - name: Copy CNAME to dist/ root (not subdirectory)
         run: |
           if [ -f "CNAME" ]; then \
             cp CNAME dist/CNAME || true; \
@@ -70,6 +70,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     steps:
       - id: deployment
