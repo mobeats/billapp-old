@@ -1,4 +1,3 @@
-
 (function() {
   'use strict';
 
@@ -25,11 +24,17 @@
   function applyTranslations() {
     const lang = getLanguage();
     document.title = translations[lang].title;
-    document.querySelector('.landing-h1')?.textContent = translations[lang].subtitle;
-    document.querySelector('.landing-cta')?.textContent = translations[lang].ctaText;
+    let h1 = document.querySelector('.landing-h1');
+    let cta = document.querySelector('.landing-cta');
+    if (h1) h1.textContent = translations[lang].subtitle;
+    if (cta) cta.textContent = translations[lang].ctaText;
   }
 
   // Initialize on DOM ready
-  document.addEventListener('DOMContentLoaded', applyTranslations);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyTranslations);
+  } else {
+    applyTranslations();
+  }
 
 })();
